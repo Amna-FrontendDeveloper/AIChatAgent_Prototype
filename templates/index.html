@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple AI Chat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>AI Chat Interface</h2>
+
+    <div class="chat-box">
+        {% for msg in chat_history %}
+            {% if msg.user %}
+                <div class="user">
+                    <strong>User:</strong> {{ msg.user }}
+                </div>
+            {% elif msg.ai %}
+                <div class="ai">
+                    <strong>AI:</strong> {{ msg.ai }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <form action="/chat" method="post">
+        <input type="text" name="message" placeholder="Type your message..." required>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+</body>
+</html>
